@@ -5,23 +5,20 @@
 </head>
 <body>
     <h1>Product Comparison</h1>
-    <label for="productDropdown">Select Product:</label>
-    <select id="productDropdown">
-        <option value="">--Select Product--</option>
-    </select>
+    <select id="productDropdown"></select>
     <div id="dealerList"></div>
 
     <script>
-    // Use the base URLs only (do NOT append /products or /dealers here)
-    const PRODUCT_API_URL = "https://product-details-nt0r.onrender.com";
-    const DEALER_API_URL = "https://dealerpricing.onrender.com";
+    // Updated URLs
+    const PRODUCT_API_URL = "https://product-details-2.onrender.com";
+    const DEALER_API_URL = "https://dealerpricing-2.onrender.com";
 
-    // Load products into dropdown
     async function loadProducts() {
         try {
             const res = await fetch(PRODUCT_API_URL + "/products");
             const products = await res.json();
             const dropdown = document.getElementById("productDropdown");
+            dropdown.innerHTML = ""; // Clear previous options
             products.forEach(p => {
                 const option = document.createElement("option");
                 option.value = p.id;
@@ -33,9 +30,7 @@
         }
     }
 
-    // Load dealers for selected product
     async function loadDealers(productId) {
-        if (!productId) return;
         try {
             const res = await fetch(DEALER_API_URL + "/dealers");
             const dealers = await res.json();
@@ -50,12 +45,10 @@
         }
     }
 
-    // Event listener for dropdown
     document.getElementById("productDropdown").addEventListener("change", e => {
         loadDealers(e.target.value);
     });
 
-    // Initialize
     loadProducts();
     </script>
 </body>
