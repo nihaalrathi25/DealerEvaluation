@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CheckNBuy</title>
+</head>
+<body>
+    <h1>Product Comparison</h1>
+    <select id="productDropdown"></select>
+    <div id="dealerList"></div>
+
+    <script>
+    const PRODUCT_API_URL = "https://product-details-nt0r.onrender.com/products";
+    const DEALER_API_URL = "https://dealerpricing.onrender.com/dealers";
+
+    async function loadProducts() {
+        const res = await fetch(PRODUCT_API_URL + "/products");
+        const products = await res.json();
+        const dropdown = document.getElementById("productDropdown");
+        products.forEach(p => {
+            const option = document.createElement("option");
+            option.value = p.id;
+            option.text = p.name;
+            dropdown.add(option);
+        });
+    }
+
+    async function loadDealers(productId) {
+        const res = await fetch(DEALER_API_URL + "/dealers");
+        const dealers = await res.json();
+        const filtered = dealers.filter(d => d.productId == productId);
+        const list = document.getElementById("dealerList");
+        list.innerHTML = "";
+        filtered.forEach(d => {
+            list.innerHTML += `<p>${d.name}: $${d.price}</p>`;
+        });
+    }
+
+    document.getElementById("productDropdown").addEventListener("change", e => {
+        loadDealers(e.target.value);
+    });
+
+    loadProducts();
+    </script>
+</body>
+</html>
